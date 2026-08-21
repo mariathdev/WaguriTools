@@ -1,0 +1,30 @@
+[package]
+name = "nerdresolve-vtracer"
+version = "0.1.0"
+authors = ["NerdResolve"]
+edition = "2021"
+description = "In-house WASM bindings to vtracer's color clustering, exposing ImageData in / SVG string out for Web Worker use (no DOM/canvas access) with real alpha-channel transparency preserved."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["console_error_panic_hook"]
+
+[dependencies]
+visioncortex = "0.9"
+console_log = { version = "1.0", features = ["color"] }
+wasm-bindgen = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+tsify = { version = "0.4", features = ["js"] }
+console_error_panic_hook = { version = "0.1", optional = true }
+
+[dependencies.web-sys]
+version = "0.3"
+features = ["console", "ImageData"]
+
+[profile.release]
+opt-level = "s"
+lto = true
