@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "SVG Converter · Waguri Tools",
+    "description": "Convert PNG and JPG images to real vector SVG, entirely in your browser. Nothing is ever uploaded."
+  },
+  "hero": {
+    "title": "SVG converter",
+    "subtitle": "Turn a raster image into editable paths."
+  },
+  "dropzone": {
+    "sample": "Try the Waguri logo",
+    "idle": "Choose an image or drop it here",
+    "active": "Drop it here",
+    "hint": "Max {{maxSizeMb}} MB · PNG or JPG",
+    "errors": {
+      "type": "Unsupported file type. Please choose a PNG or JPG image.",
+      "size": "File is too large ({{sizeMb}} MB). Max allowed is {{maxSizeMb}} MB — this keeps your browser from freezing during conversion.",
+      "decode": "Couldn't read this image. It may be corrupted or in an unsupported format."
+    },
+    "replace": "Replace image"
+  },
+  "preview": {
+    "dark": "Dark background",
+    "original": "Original",
+    "result": "SVG result",
+    "processing": "Converting…"
+  },
+  "download": {
+    "button": "Download watermarked SVG"
+  },
+  "privacy": {
+    "note": "Your image stays in this browser."
+  }
+}

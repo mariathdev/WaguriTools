@@ -1,0 +1,20 @@
+{
+  "name": "waguri-vtracer",
+  "type": "module",
+  "collaborators": [
+    "Waguri"
+  ],
+  "description": "In-house WASM bindings to vtracer's color clustering, exposing ImageData in / SVG string out for Web Worker use (no DOM/canvas access) with real alpha-channel transparency preserved.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "waguri_vtracer_bg.wasm",
+    "waguri_vtracer.js",
+    "waguri_vtracer.d.ts"
+  ],
+  "main": "waguri_vtracer.js",
+  "types": "waguri_vtracer.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

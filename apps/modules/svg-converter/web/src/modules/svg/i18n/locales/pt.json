@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Conversor de SVG · Waguri Tools",
+    "description": "Converta imagens PNG e JPG em SVG vetorial de verdade, direto no seu navegador. Nada é enviado para nenhum servidor."
+  },
+  "hero": {
+    "title": "Conversor de SVG",
+    "subtitle": "Converta uma imagem em vetores editáveis."
+  },
+  "dropzone": {
+    "sample": "Testar com o símbolo da Waguri",
+    "idle": "Escolha uma imagem ou arraste aqui",
+    "active": "Solte aqui",
+    "hint": "Máx. {{maxSizeMb}} MB · PNG ou JPG",
+    "errors": {
+      "type": "Tipo de arquivo não suportado. Escolha uma imagem PNG ou JPG.",
+      "size": "Arquivo grande demais ({{sizeMb}} MB). O máximo permitido é {{maxSizeMb}} MB — isso evita que seu navegador trave durante a conversão.",
+      "decode": "Não foi possível ler essa imagem. Ela pode estar corrompida ou em um formato não suportado."
+    },
+    "replace": "Trocar imagem"
+  },
+  "preview": {
+    "dark": "Fundo escuro",
+    "original": "Original",
+    "result": "Resultado em SVG",
+    "processing": "Convertendo…"
+  },
+  "download": {
+    "button": "Baixar SVG com marca"
+  },
+  "privacy": {
+    "note": "A conversão acontece no seu navegador."
+  }
+}

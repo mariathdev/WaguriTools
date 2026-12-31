@@ -1,7 +1,7 @@
 [package]
-name = "nerdresolve-vtracer"
+name = "waguri-vtracer"
 version = "0.1.0"
-authors = ["NerdResolve"]
+authors = ["Waguri"]
 edition = "2021"
 description = "In-house WASM bindings to vtracer's color clustering, exposing ImageData in / SVG string out for Web Worker use (no DOM/canvas access) with real alpha-channel transparency preserved."
 license = "MIT"

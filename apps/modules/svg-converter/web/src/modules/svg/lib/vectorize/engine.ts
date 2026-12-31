@@ -2,7 +2,7 @@
 // isolated from the rest of the app so the underlying package can be
 // swapped without any component or worker code needing to know.
 //
-// Backed by `nerdresolve-vtracer` (apps/modules/svg-converter/vtracer-src),
+// Backed by `waguri-vtracer` (apps/modules/svg-converter/vtracer-src),
 // an in-house WASM build of vtracer's real color-clustering algorithm — see
 // docs/adr/0001-vectorization-engine.md for why the previous engine
 // (the community `vectortracer` package, black-and-white only) was
@@ -15,7 +15,7 @@
 // old binary engine, which discarded real color entirely.
 
 export async function vectorize(imageData: ImageData): Promise<string> {
-  const { default: init, ColorImageConverter } = await import('nerdresolve-vtracer');
+  const { default: init, ColorImageConverter } = await import('waguri-vtracer');
   await init();
 
   const converter = new ColorImageConverter(imageData, {

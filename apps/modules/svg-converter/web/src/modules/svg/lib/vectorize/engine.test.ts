@@ -7,7 +7,7 @@ const mockConverter = {
   free: vi.fn()
 };
 
-vi.mock('nerdresolve-vtracer', () => ({
+vi.mock('waguri-vtracer', () => ({
   default: vi.fn().mockResolvedValue(undefined),
   ColorImageConverter: vi.fn().mockImplementation(function ColorImageConverter() {
     return mockConverter;

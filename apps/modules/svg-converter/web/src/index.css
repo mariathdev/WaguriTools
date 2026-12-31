@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  src: url('@shared-assets/fonts/Inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-nerd-bg text-nerd-text font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-nerd-heading;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-nerd-violet ring-offset-2 ring-offset-nerd-bg;
+  }
+}
+
+#root { display: flex; flex-direction: column; min-height: 100svh; }
+.developer-credit {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(12px, 3vw, 32px) 12px;
+}
+.developer-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--credit-ink, #5f5f63);
+  font-size: 12px;
+  text-decoration: none;
+}
+.developer-credit img { opacity: .72; }
+.developer-credit a:hover .developer-credit-name,
+.developer-credit a:focus-visible .developer-credit-name { text-decoration: underline; }
+@media (max-width: 720px) {
+  .developer-credit { justify-content: center; }
+  .developer-credit a { min-height: 44px; }
+}
+
+.developer-credit { --credit-ink: #b4b4ba; margin-top: 24px; }
+.developer-credit img { filter: brightness(1.75); }
+.splash-mark { width: 150px; height: auto; animation: none; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; }
+input:not([type=checkbox]):not([type=radio]), textarea, select { border-radius: 16px; }
