@@ -34,7 +34,7 @@ export function PreviewCompare({ originalUrl, svg, isProcessing }: PreviewCompar
             className="mx-auto max-h-80 max-w-full rounded-lg [&_svg]:mx-auto [&_svg]:max-h-80"
             style={{
               backgroundImage:
-                'linear-gradient(45deg, #2A2438 25%, transparent 25%), linear-gradient(-45deg, #2A2438 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2A2438 75%), linear-gradient(-45deg, transparent 75%, #2A2438 75%)',
+                'linear-gradient(45deg, #34343A 25%, transparent 25%), linear-gradient(-45deg, #34343A 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #34343A 75%), linear-gradient(-45deg, transparent 75%, #34343A 75%)',
               backgroundSize: '16px 16px',
               backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px'
             }}
