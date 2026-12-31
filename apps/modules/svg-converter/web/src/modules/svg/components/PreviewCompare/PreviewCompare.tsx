@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface PreviewCompareProps {
@@ -9,48 +10,47 @@ interface PreviewCompareProps {
 export function PreviewCompare({ originalUrl, svg, isProcessing }: PreviewCompareProps) {
   const { t } = useTranslation();
 
+  const [dark, setDark] = useState(false);
+  const surface = {
+    backgroundColor: dark ? '#202020' : '#fafafa',
+    backgroundImage: 'conic-gradient(#80808020 25%, transparent 0 50%, #80808020 0 75%, transparent 0)',
+    backgroundSize: '20px 20px'
+  };
+
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div className="rounded-3xl border border-nerd-border-subtle bg-nerd-card p-4">
-        <p className="mb-2 text-sm text-nerd-muted">{t('preview.original')}</p>
-        <img src={originalUrl} alt="" className="mx-auto h-80 max-w-full object-contain" />
+    <>
+      <div className="mb-3 flex justify-end">
+        <button type="button" aria-pressed={dark} onClick={() => setDark(!dark)}
+          className="flex items-center gap-2 rounded-full px-3 py-1 text-sm text-nerd-muted hover:bg-nerd-card">
+          <span className="h-3 w-3 rounded-full border border-neutral-500" style={{ backgroundColor: surface.backgroundColor }} />
+          {t('preview.dark')}
+        </button>
       </div>
-      <div className="relative rounded-3xl border border-nerd-border-subtle bg-nerd-card p-4">
-        <p className="mb-2 text-sm text-nerd-muted">{t('preview.result')}</p>
-        {svg ? (
-          // Result is real vector markup produced by our own tracing
-          // pipeline (see lib/vectorize/engine.ts) — not a data-URI wrapper
-          // around the raster original, which is the "fake SVG" pattern
-          // this product explicitly avoids. This is just the display
-          // technique for showing that real output inline.
-          //
-          // The checkerboard background (standard image-editor convention
-          // for "this area is transparent") sits behind the rendered SVG so
-          // real alpha transparency in the tracing result — preserved
-          // end-to-end by the color engine, see vtracer-src's svg.rs — is
-          // visibly distinguishable from an opaque white/black fill, not
-          // just implied by it matching the card's own background color.
-          <div
-            className="mx-auto flex h-80 max-w-full items-center rounded-xl [&_svg]:mx-auto [&_svg]:max-h-80"
-            style={{
-              backgroundImage:
-                'linear-gradient(45deg, #34343A 25%, transparent 25%), linear-gradient(-45deg, #34343A 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #34343A 75%), linear-gradient(-45deg, transparent 75%, #34343A 75%)',
-              backgroundSize: '16px 16px',
-              backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px'
-            }}
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
-        ) : (
-          <div className="flex h-80 items-center justify-center text-nerd-muted">
-            {isProcessing ? t('preview.processing') : null}
-          </div>
-        )}
-        {isProcessing && svg && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/40 text-white">
-            {t('preview.processing')}
-          </div>
-        )}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-3xl border border-nerd-border-subtle bg-nerd-card p-4">
+          <p className="mb-2 text-sm text-nerd-muted">{t('preview.original')}</p>
+          <img src={originalUrl} alt={t('preview.original')} style={surface} className="mx-auto h-80 w-full rounded-xl object-contain p-6" />
+        </div>
+        <div className="relative rounded-3xl border border-nerd-border-subtle bg-nerd-card p-4">
+          <p className="mb-2 text-sm text-nerd-muted">{t('preview.result')}</p>
+          {svg ? (
+            <div
+              className="mx-auto flex h-80 max-w-full items-center rounded-xl p-6 [&_svg]:mx-auto [&_svg]:max-h-full [&_svg]:max-w-full"
+              style={surface}
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+          ) : (
+            <div className="flex h-80 items-center justify-center text-nerd-muted">
+              {isProcessing ? t('preview.processing') : null}
+            </div>
+          )}
+          {isProcessing && svg && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/40 text-white">
+              {t('preview.processing')}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
