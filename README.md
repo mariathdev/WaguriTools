@@ -2,12 +2,24 @@
   <img src="docs/images/banner.svg" width="100%" alt="Waguri Tools">
 </h1>
 
-<p align="center"><strong>Da imagem aos traços vetoriais, no seu navegador.</strong></p>
-<p align="center"><a href="https://tools.waguri.dev/rapido/#svg">Vetorizar imagem</a> · <a href="https://tools.waguri.dev/">Catálogo completo</a> · <a href="#como-executar">Instalação</a> · <a href="#por-dentro-do-código">Código</a></p>
+<p align="center"><strong>Vetorize imagens e organize PDFs no navegador.</strong></p>
 
-Experimente com o símbolo da Waguri ou escolha um PNG ou JPEG. Alterne entre fundos claros e escuros para conferir as bordas transparentes. A marca da Waguri acompanha o SVG baixado.
+<p align="center">
+  <a href="https://tools.waguri.dev/rapido/#svg">Vetorizar imagem</a> ·
+  <a href="https://tools.waguri.dev/">Catálogo completo</a> ·
+  <a href="#experimente">Experimente</a> ·
+  <a href="#execução-local">Execução local</a>
+</p>
 
 [![Imagem original e prévia dos traços em SVG](docs/screenshots/result.png)](https://tools.waguri.dev/rapido/#svg)
+
+## Experimente
+
+1. Abra [Imagem em SVG](https://tools.waguri.dev/rapido/#svg) e use o símbolo da Waguri ou escolha um PNG ou JPEG.
+2. Compare os traços com a imagem original. Alterne entre fundos claros e escuros para conferir as bordas transparentes.
+3. Baixe o SVG com a marca da Waguri.
+
+Este repositório reúne os cinco atalhos de [Waguri Tools](https://tools.waguri.dev/rapido/#svg). O [catálogo completo e sua interface](https://github.com/mariathdev/WaguriPDF/tree/waguri) ficam no WaguriPDF.
 
 ## Cinco ferramentas rápidas
 
@@ -18,8 +30,6 @@ Experimente com o símbolo da Waguri ou escolha um PNG ou JPEG. Alterne entre fu
 | [Extrair páginas](https://tools.waguri.dev/rapido/#pages) | Digite `3, 1-2` para trazer a terceira página para o início. |
 | [Girar PDF](https://tools.waguri.dev/rapido/#rotate) | Gire todas as páginas em 90°, 180° ou 270°. |
 | [Imagens em PDF](https://tools.waguri.dev/rapido/#images) | Ordene as fotos e salve uma por página. |
-
-O [catálogo](https://tools.waguri.dev/) inclui também 115 ferramentas do [WaguriPDF](https://github.com/mariathdev/WaguriPDF), nossa edição em português do BentoPDF.
 
 <details>
 <summary>Prévia no computador e no celular</summary>
@@ -35,7 +45,7 @@ O [catálogo](https://tools.waguri.dev/) inclui também 115 ferramentas do [Wagu
 
 Use PDFs estáticos sem senha. Preserve os originais, sobretudo os formulários e documentos assinados. Os limites são 40 MB no total, 20 arquivos de entrada e 500 páginas de saída. Na conversão de fotos para PDF, o fundo é branco e o maior lado fica limitado a 2.400 pixels.
 
-## Como executar
+## Execução local
 
 Use Node.js 24 e npm. O módulo WebAssembly já vem compilado.
 
