@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { ConverterPage } from '@/modules/svg/pages/ConverterPage';
 import { Header } from '@/shared/components/layout/Header';
 import { PdfPage } from '@/modules/pdf/PdfPage';
+const { routes, tool } = document.documentElement.dataset;
+const paths: Record<string, string> = routes ? JSON.parse(routes) : {};
 const tools = [
   ['svg', 'Imagem em SVG', 'Image to SVG'],
   ['merge', 'Juntar PDFs', 'Merge PDFs'],
@@ -14,11 +16,19 @@ function App() {
   const pt = useTranslation().i18n.language === 'pt';
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
-    const update = () => setHash(location.hash);
+    const update = () => {
+      const target = paths[location.hash.slice(1)];
+      if (typeof target === 'string') location.replace(target);
+      else setHash(location.hash);
+    };
+    if (routes && !tool) {
+      const target = paths[location.hash.slice(1)];
+      location.replace(typeof target === 'string' ? target : paths.svg);
+    }
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
-  const current = tools.find((tool) => '#' + tool[0] === hash) ?? tools[0];
+  const current = tools.find(([id]) => id === (tool || hash.slice(1))) ?? tools[0];
   const lang = pt ? 1 : 2;
   return (
     <>
@@ -27,7 +37,7 @@ function App() {
         {tools.map((t) => (
           <a
             key={t[0]}
-            href={'#' + t[0]}
+            href={paths[t[0]] || '#' + t[0]}
             aria-current={t === current ? 'page' : undefined}
           >
             {t[lang]}

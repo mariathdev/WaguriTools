@@ -12,7 +12,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     pt: { translation: pt }
   },
-  lng: navigator.language.startsWith('pt') ? 'pt' : 'en',
+  lng: document.documentElement.dataset.routes || navigator.language.startsWith('pt') ? 'pt' : 'en',
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false
