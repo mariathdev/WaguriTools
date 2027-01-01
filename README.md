@@ -5,30 +5,32 @@
 <p align="center"><strong>Vectorize images and work with PDFs in your browser.</strong></p>
 
 <p align="center">
-  <a href="https://tools.waguri.dev/">Open Tools</a> ·
+  <a href="https://tools.waguri.dev/">All tools</a> · <a href="https://tools.waguri.dev/rapido/">Quick tools</a> ·
   <a href="#getting-started">Get started</a> ·
   <a href="#interface-tour">Interface tour</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#verification">Verification</a>
 </p>
 
+The [full catalog](https://tools.waguri.dev/) brings together the five quick tools in this repository and 115 tools from [WaguriPDF](https://github.com/mariathdev/WaguriPDF), our Portuguese edition of BentoPDF. Search by task or star the tools you use most.
+
 Try the Waguri mark or choose a local image. Compare the original with the traced paths, switch the background to inspect transparent edges, then download the watermarked SVG. The image stays on your device.
 
-[![Original image and traced SVG on a light checkerboard](docs/screenshots/result.png)](https://tools.waguri.dev/#svg)
+[![Original image and traced SVG on a light checkerboard](docs/screenshots/result.png)](https://tools.waguri.dev/rapido/#svg)
 
 ## Five tools, all local
 
 | Open a tool | What to try |
 | --- | --- |
-| [Image to SVG](https://tools.waguri.dev/#svg) | Trace a PNG or JPEG, compare the result and download the SVG with a Waguri watermark. |
-| [Merge PDFs](https://tools.waguri.dev/#merge) | Add two files. Move the second one up to change the order of the output. |
-| [Extract pages](https://tools.waguri.dev/#pages) | Enter `3, 1-2` to put page three first and keep the next two in their original order. |
-| [Rotate PDF](https://tools.waguri.dev/#rotate) | Rotate the whole document clockwise by 90°, 180° or 270°. |
-| [Images to PDF](https://tools.waguri.dev/#images) | Arrange PNG and JPEG files into a single document, one image per page. |
+| [Image to SVG](https://tools.waguri.dev/rapido/#svg) | Trace a PNG or JPEG, compare the result and download the SVG with a Waguri watermark. |
+| [Merge PDFs](https://tools.waguri.dev/rapido/#merge) | Add two files. Move the second one up to change the order of the output. |
+| [Extract pages](https://tools.waguri.dev/rapido/#pages) | Enter `3, 1-2` to put page three first and keep the next two in their original order. |
+| [Rotate PDF](https://tools.waguri.dev/rapido/#rotate) | Rotate the whole document clockwise by 90°, 180° or 270°. |
+| [Images to PDF](https://tools.waguri.dev/rapido/#images) | Arrange PNG and JPEG files into a single document, one image per page. |
 
-| [Arrange files](https://tools.waguri.dev/#merge) | [On a phone](docs/screenshots/pdf-mobile.png) |
+| [Arrange files](https://tools.waguri.dev/rapido/#merge) | [On a phone](docs/screenshots/pdf-mobile.png) |
 | --- | :---: |
-| [![Two files ready to merge](docs/screenshots/pdf.png)](https://tools.waguri.dev/#merge) | <img src="docs/screenshots/pdf-mobile.png" width="154" alt="PDF merge controls on mobile"> |
+| [![Two files ready to merge](docs/screenshots/pdf.png)](https://tools.waguri.dev/rapido/#merge) | <img src="docs/screenshots/pdf-mobile.png" width="154" alt="PDF merge controls on mobile"> |
 
 Use unencrypted, static PDFs. Keep the originals, especially for forms and signed documents. The PDF tools accept up to 40 MB in total, 20 input files and 500 output pages. The image tool renders photos on white and fits the longest edge within 2,400 pixels.
 
