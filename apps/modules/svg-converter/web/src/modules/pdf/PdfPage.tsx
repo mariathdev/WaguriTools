@@ -110,7 +110,7 @@ export function PdfPage({
   }
   return (
     <main className="pdf-page">
-      <title>{title} · Waguri Tools</title>
+      <title>{`${title} · Waguri Tools`}</title>
       <h1 className="text-3xl">{title}</h1>
       <p>{help[mode][pt ? 0 : 1]}</p>
       <fieldset disabled={busy}>

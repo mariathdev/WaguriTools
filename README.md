@@ -2,41 +2,42 @@
   <img src="docs/images/banner.svg" width="100%" alt="Waguri Tools">
 </h1>
 
-<p align="center"><strong>Vectorize images and work with PDFs in your browser.</strong></p>
+<p align="center"><strong>Da imagem aos traços vetoriais, no seu navegador.</strong></p>
+<p align="center"><a href="https://tools.waguri.dev/rapido/#svg">Vetorizar imagem</a> · <a href="https://tools.waguri.dev/">Catálogo completo</a> · <a href="#como-executar">Instalação</a> · <a href="#por-dentro-do-código">Código</a></p>
 
-<p align="center">
-  <a href="https://tools.waguri.dev/">All tools</a> · <a href="https://tools.waguri.dev/rapido/">Quick tools</a> ·
-  <a href="#getting-started">Get started</a> ·
-  <a href="#interface-tour">Interface tour</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#verification">Verification</a>
-</p>
+Experimente com o símbolo da Waguri ou escolha um PNG ou JPEG. Alterne entre fundos claros e escuros para conferir as bordas transparentes. A marca da Waguri acompanha o SVG baixado.
 
-The [full catalog](https://tools.waguri.dev/) brings together the five quick tools in this repository and 115 tools from [WaguriPDF](https://github.com/mariathdev/WaguriPDF), our Portuguese edition of BentoPDF. Search by task or star the tools you use most.
+[![Imagem original e prévia dos traços em SVG](docs/screenshots/result.png)](https://tools.waguri.dev/rapido/#svg)
 
-Try the Waguri mark or choose a local image. Compare the original with the traced paths, switch the background to inspect transparent edges, then download the watermarked SVG. The image stays on your device.
+## Cinco ferramentas rápidas
 
-[![Original image and traced SVG on a light checkerboard](docs/screenshots/result.png)](https://tools.waguri.dev/rapido/#svg)
-
-## Five tools, all local
-
-| Open a tool | What to try |
+| Ferramenta | Experimente |
 | --- | --- |
-| [Image to SVG](https://tools.waguri.dev/rapido/#svg) | Trace a PNG or JPEG, compare the result and download the SVG with a Waguri watermark. |
-| [Merge PDFs](https://tools.waguri.dev/rapido/#merge) | Add two files. Move the second one up to change the order of the output. |
-| [Extract pages](https://tools.waguri.dev/rapido/#pages) | Enter `3, 1-2` to put page three first and keep the next two in their original order. |
-| [Rotate PDF](https://tools.waguri.dev/rapido/#rotate) | Rotate the whole document clockwise by 90°, 180° or 270°. |
-| [Images to PDF](https://tools.waguri.dev/rapido/#images) | Arrange PNG and JPEG files into a single document, one image per page. |
+| [Imagem em SVG](https://tools.waguri.dev/rapido/#svg) | Compare a imagem original com os traços gerados em Rust. |
+| [Juntar PDFs](https://tools.waguri.dev/rapido/#merge) | Selecione dois arquivos e troque a ordem antes de baixar. |
+| [Extrair páginas](https://tools.waguri.dev/rapido/#pages) | Digite `3, 1-2` para trazer a terceira página para o início. |
+| [Girar PDF](https://tools.waguri.dev/rapido/#rotate) | Gire todas as páginas em 90°, 180° ou 270°. |
+| [Imagens em PDF](https://tools.waguri.dev/rapido/#images) | Ordene as fotos e salve uma por página. |
 
-| [Arrange files](https://tools.waguri.dev/rapido/#merge) | [On a phone](docs/screenshots/pdf-mobile.png) |
+O [catálogo](https://tools.waguri.dev/) inclui também 115 ferramentas do [WaguriPDF](https://github.com/mariathdev/WaguriPDF), nossa edição em português do BentoPDF.
+
+<details>
+<summary>Prévia no computador e no celular</summary>
+
+| [Organizar arquivos](https://tools.waguri.dev/rapido/#merge) | [No celular](docs/screenshots/pdf-mobile.png) |
 | --- | :---: |
-| [![Two files ready to merge](docs/screenshots/pdf.png)](https://tools.waguri.dev/rapido/#merge) | <img src="docs/screenshots/pdf-mobile.png" width="154" alt="PDF merge controls on mobile"> |
+| ![Dois arquivos na fila](docs/screenshots/pdf.png) | <img src="docs/screenshots/pdf-mobile.png" width="154" alt="Controles no celular"> |
+| ![Escolher imagem](docs/screenshots/sample.png) | <img src="docs/screenshots/result-mobile.png" width="154" alt="Resultado no celular"> |
 
-Use unencrypted, static PDFs. Keep the originals, especially for forms and signed documents. The PDF tools accept up to 40 MB in total, 20 input files and 500 output pages. The image tool renders photos on white and fits the longest edge within 2,400 pixels.
+[Seleção de arquivos no celular](docs/screenshots/sample-mobile.png)
 
-## Getting started
+</details>
 
-Use Node.js 24 and npm. The prebuilt WebAssembly module is included.
+Use PDFs estáticos sem senha. Preserve os originais, sobretudo os formulários e documentos assinados. Os limites são 40 MB no total, 20 arquivos de entrada e 500 páginas de saída. Na conversão de fotos para PDF, o fundo é branco e o maior lado fica limitado a 2.400 pixels.
+
+## Como executar
+
+Use Node.js 24 e npm. O módulo WebAssembly já vem compilado.
 
 ```sh
 git clone https://github.com/mariathdev/WaguriTools.git
@@ -45,26 +46,18 @@ npm ci
 npm run dev
 ```
 
-Open [localhost on port 5174](http://localhost:5174). The interface starts in English or Portuguese based on your browser. Use the language button in the header to switch.
+Abra [localhost na porta 5174](http://localhost:5174). O idioma inicial acompanha o navegador. Para alternar entre português e inglês, use o botão do cabeçalho.
 
-## Interface tour
+## Por dentro do código
 
-| Select an image | Compare on a phone |
-| --- | --- |
-| [![Choose a local file or try the Waguri sample](docs/screenshots/sample.png)](docs/screenshots/sample.png) | [![Mobile preview of the traced image](docs/screenshots/result-mobile.png)](docs/screenshots/result-mobile.png) |
+Um [Web Worker](apps/modules/svg-converter/web/src/modules/pdf/pdf.worker.ts) executa as [operações de PDF](apps/modules/svg-converter/web/src/modules/pdf/document.ts) com [pdf-lib](apps/modules/svg-converter/web/public/pdf-lib-LICENSE.txt). O navegador prepara o arquivo para download e limpa a seleção quando você muda de ferramenta.
 
-[Open the mobile upload view](docs/screenshots/sample-mobile.png)
-
-## How it works
-
-[PDF operations](apps/modules/svg-converter/web/src/modules/pdf/document.ts) run in a [separate worker](apps/modules/svg-converter/web/src/modules/pdf/pdf.worker.ts) using [pdf-lib](apps/modules/svg-converter/web/public/pdf-lib-LICENSE.txt). The browser creates the download locally. Switching tools clears the selected files.
-
-The [image decoder](apps/modules/svg-converter/web/src/modules/svg/lib/image/decode.ts) prepares the pixels. A [worker](apps/modules/svg-converter/web/src/modules/svg/workers/trace.worker.ts) runs [Rust bindings](apps/modules/svg-converter/vtracer-src/waguri-vtracer/src/lib.rs) to generate paths. Changing the background affects only the preview.
+O [decodificador](apps/modules/svg-converter/web/src/modules/svg/lib/image/decode.ts) prepara os pixels. Outro [worker](apps/modules/svg-converter/web/src/modules/svg/workers/trace.worker.ts) chama o [código em Rust](apps/modules/svg-converter/vtracer-src/waguri-vtracer/src/lib.rs) via WebAssembly para gerar os traços. A cor do fundo muda apenas a prévia.
 
 <details>
-<summary>Rebuild the WebAssembly module</summary>
+<summary>Recompilar o módulo WebAssembly</summary>
 
-From the repository root, use Rust with the WebAssembly target and wasm-bindgen CLI 0.2.126.
+Na raiz do repositório, use Rust com o destino WebAssembly e a CLI wasm-bindgen 0.2.126.
 
 ```sh
 cd apps/modules/svg-converter/vtracer-src/waguri-vtracer
@@ -75,10 +68,10 @@ wasm-bindgen target/wasm32-unknown-unknown/release/waguri_vtracer.wasm --target 
 
 </details>
 
-## Verification
+## Verificação
 
-In the web directory, run `npm test` for page ordering, rotation, decoding, vectorization, watermark and download checks. Run `npm run lint` for source checks. Run `npm run build` to type-check and build the static site.
+Na pasta web, `npm test` cobre ordem das páginas, rotação, decodificação, vetorização, marca e download. Execute `npm run lint` para analisar o código e `npm run build` para verificar os tipos e gerar o site estático.
 
-[Inter font license](shared/assets/fonts/Inter-OFL.txt)
+[Licença da fonte Inter](shared/assets/fonts/Inter-OFL.txt)
 
 <p align="center"><a href="https://waguri.dev/"><img src="docs/brand/waguri-mark.svg" alt="" width="17" height="19"></a> &nbsp;<sub>Desenvolvido por <a href="https://waguri.dev/">Waguri.dev</a></sub></p>
